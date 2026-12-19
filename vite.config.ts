@@ -1,0 +1,10 @@
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite'
+
+// Relative base so the bundle loads from Capacitor's local web server.
+export default defineConfig({
+  base: './',
+  plugins: [react(), tailwindcss()],
+  build: { target: 'es2020', chunkSizeWarningLimit: 900 },
+})
