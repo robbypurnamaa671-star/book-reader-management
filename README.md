@@ -60,7 +60,7 @@ On Windows use `gradlew.bat`. Run `npm run android:sync` again after every chang
 
 Application ID: `com.bookreadermanagement.app`. App name: *Book Reader Management*. To ship an update, raise `versionCode` and `versionName` in `android/app/build.gradle`.
 
-Icons and splash screens are generated from `resources/*.svg` (rendered to the PNGs next to them) with `npx @capacitor/assets generate --android`. The reminder notification uses the vector `android/app/src/main/res/drawable/ic_stat_book.xml`.
+Icon and splash sources are the PNGs in `resources/` (the previous SVGs are kept in `resources/old/`). After replacing them, run `npx @capacitor/assets generate --android`. The full-screen opening artwork is `public/splash.webp`, shown by `index.html` and faded out by `src/splash.ts` (Android 12+ only allows an icon in the system splash). The reminder notification uses the vector `android/app/src/main/res/drawable/ic_stat_book.xml`.
 
 ## Tests
 
@@ -103,7 +103,7 @@ Bottom navigation: **Home, Library, Goals, Insights**. Sessions, Notes, Collecti
 
 Deep Forest `#203B32`, Sage Green `#91A894`, Warm Cream `#F5F1E8`, Soft Beige `#E8DFD0`, Charcoal `#292D2A` and Muted Gold `#C5A46D`. Light mode is warm cream with forest green accents and charcoal text. Dark mode is its own palette of deep forest-charcoal surfaces with sage accents and gold highlights, so covers stay prominent. Serif (Source Serif 4) for book titles and editorial lines, Inter for everything else. Rounded book cards, soft shadows, spacious layouts, subtle transitions.
 
-The icon is an open cream book with a gold bookmark on deep forest (`resources/icon-only.svg`, with adaptive foreground and background). The splash is the same mark on deep forest (charcoal-forest in dark mode).
+The icon is a foil-stamped book and branch on dark green cloth (`resources/icon-only.png`, with adaptive foreground and background). The splash is a full cloth-bound cover in the same foil.
 
 Accessibility: text scales with the text-size setting; screen-reader labels on icon buttons and covers; radio, switch and checkbox roles; timer and chart values in live regions; chart table views; visible focus rings; touch targets of at least 44 px; reduced motion from the system or the in-app switch; layouts checked down to 320 px wide.
 

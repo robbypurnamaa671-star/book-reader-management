@@ -2,15 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#f5f1e8" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="A private, offline reading companion: your bookshelf, progress, sessions and notes." />
     <title>Book Reader Management</title>
+    <style>
+      #app-splash { position: fixed; inset: 0; z-index: 2147483647; background: #203B32; transition: opacity 0.35s ease; }
+      #app-splash img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+      #app-splash.leaving { opacity: 0; pointer-events: none; }
+      @media (min-aspect-ratio: 2/3) { #app-splash img { object-fit: contain; } }
+      @media (prefers-reduced-motion: reduce) { #app-splash { transition: none; } }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="app-splash" aria-hidden="true"><img src="./splash.webp" alt="" /></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
